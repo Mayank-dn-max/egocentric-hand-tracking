@@ -1,4 +1,4 @@
-# Egocentric 3D Hand Tracking on a Laptop
+# Egocentric 3D Hand Tracking
 
 **3D hand meshes and hand–object contact from head-mounted video, on an ordinary laptop: no discrete GPU, no depth sensor.**
 
