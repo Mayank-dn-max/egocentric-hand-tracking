@@ -1,0 +1,11 @@
+out/
+*.npz
+*.rrd
+*.mp4
+__pycache__/
+*.pyc
+.venv/
+# model files are never committed (FAH weights licence)
+*.pt
+*.xml
+*.bin

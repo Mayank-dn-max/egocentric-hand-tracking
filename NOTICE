@@ -1,0 +1,15 @@
+Egocentric Hand Tracking on a Laptop
+Copyright 2026 Mayank (github.com/Mayank-dn-max)
+
+This project's code is licensed under the Apache License 2.0 (see LICENSE).
+
+It runs FAH (Fast and Accurate Hand Estimation), https://github.com/noahcao/FAH,
+Cao, "Fast and Accurate Hand Estimation in Pixels, Interaction and World Space", arXiv 2611.07711.
+FAH code: Apache License 2.0. ego_hands/ov_pose.py follows FAH's scripts/build_coreml.py (pose_net), Apache-2.0.
+
+No model weights are distributed here. FAH weights (pose models, contact models, detector, fitters) and any
+exported models derived from them -- including the OpenVINO IR files this project builds locally in
+~/.cache/ego_hands -- are governed by FAH's WEIGHTS_LICENSE (SAM License and DINOv3 License pass-through terms).
+MANO is licensed separately by the Max Planck Institute (mano.is.tue.mpg.de).
+
+Rerun (rerun.io): MIT / Apache-2.0. OpenVINO: Apache-2.0.
