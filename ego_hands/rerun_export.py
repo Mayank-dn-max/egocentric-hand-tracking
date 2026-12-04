@@ -68,6 +68,7 @@ def main():
     ap.add_argument("--rgb_width", type=int, default=640, help="Width of the logged video frames (file size)")
     ap.add_argument("--jpeg", type=int, default=80)
     ap.add_argument("--trail", type=int, default=30, help="Wrist trail length (frames)")
+    ap.add_argument("--step", type=int, default=1, help="Log every n-th frame (2 = half the file size, for the web)")
     args = ap.parse_args()
 
     run = Path(args.run)
@@ -91,7 +92,10 @@ def main():
                                       width=w, height=h, camera_xyz=rr.ViewCoordinates.RDF,
                                       image_plane_distance=0.15), static=True)
     hist = {sd: [] for sd in SIDES}
-    for i in range(i0, i1):
+    for si, side in enumerate(SIDES):   # the MANO triangle list never changes: log it once, not per frame
+        rr.log(f"world/hands/{side}/mesh",
+               rr.Mesh3D.from_fields(triangle_indices=H["faces_left" if si == 0 else "faces_right"]), static=True)
+    for i in range(i0, i1, args.step):
         rr.set_time("frame", sequence=i)
         rr.set_time("time", duration=i / args.fps)
         bgr = cv2.resize(cv2.imread(str(run / "frames" / names[i])), (w, h), interpolation=cv2.INTER_AREA)
@@ -110,13 +114,13 @@ def main():
             if has_contact and bool(H["contact_valid"][i, si]):
                 col[H["contact_video"][i, si].astype(np.float32) > 0.5] = PURPLE
                 rr.log(f"plots/contact/{side}", rr.Scalars(float(H["contact_score_video"][i, si])))
-            rr.log(f"{base}/mesh", rr.Mesh3D(vertex_positions=V, triangle_indices=F,
-                                             vertex_normals=vertex_normals(V, F), vertex_colors=col))
+            rr.log(f"{base}/mesh", rr.Mesh3D.from_fields(vertex_positions=V, vertex_normals=vertex_normals(V, F),
+                                                         vertex_colors=col))
             rr.log(f"{base}/joints", rr.Points3D(J, colors=SIDE_COL[side], radii=0.004))
             rr.log(f"{base}/skeleton", rr.LineStrips3D([J[[a, b]] for a, b in BONES], colors=SIDE_COL[side],
                                                        radii=0.0015))
             hist[side].append(J[0].copy())
-            del hist[side][:-args.trail]
+            del hist[side][:-max(2, args.trail // args.step)]
             if len(hist[side]) > 1:
                 rr.log(f"{base}/trail", rr.LineStrips3D([np.array(hist[side])], colors=SIDE_COL[side], radii=0.002))
             rr.log(f"plots/wrist_depth_m/{side}", rr.Scalars(float(J[0, 2])))

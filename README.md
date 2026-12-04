@@ -16,6 +16,11 @@ Why hands: teleoperation, imitation learning and dexterous manipulation all depe
 ordinary video. Egocentric video of people doing everyday tasks is one of the most scalable sources of
 demonstration data for robot learning, and this is the first stage of turning it into 3D training data.
 
+### ▶ [Open the interactive 3D demo in your browser](https://app.rerun.io/version/0.43.2/?url=https://raw.githubusercontent.com/Mayank-dn-max/egocentric-hand-tracking/main/docs/demo/hands_20s.rrd)
+
+*No install. 20 s of my recording (23 MB, loads in a few seconds). Scrub the timeline, orbit around the 3D hands,
+and watch the contact plot rise each time a finger touches an object.*
+
 ## Results on my own footage
 
 Measured on a 90 s head-camera clip with constant hand–object interaction (Intel Iris Xe laptop, 8 GB RAM):
@@ -30,7 +35,7 @@ Measured on a 90 s head-camera clip with constant hand–object interaction (Int
 
 ## Interactive 3D
 
-`ego_hands.rerun_export` writes a [Rerun](https://rerun.io) recording: the 3D hand meshes in the head-camera frame,
+[**Live demo**](https://app.rerun.io/version/0.43.2/?url=https://raw.githubusercontent.com/Mayank-dn-max/egocentric-hand-tracking/main/docs/demo/hands_20s.rrd) · `ego_hands.rerun_export` writes a [Rerun](https://rerun.io) recording: the 3D hand meshes in the head-camera frame,
 the video with projected joints, and wrist-depth and contact plots on a scrubbable timeline. Open it with
 `rerun hands.rrd`, or drag the file onto [app.rerun.io](https://app.rerun.io).
 

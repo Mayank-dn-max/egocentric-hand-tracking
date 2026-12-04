@@ -1,6 +1,7 @@
 out/
 *.npz
 *.rrd
+!docs/demo/*.rrd
 *.mp4
 __pycache__/
 *.pyc
